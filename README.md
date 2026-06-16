@@ -576,3 +576,10 @@ This project is licensed under the [MIT License](https://opensource.org/licenses
 ---
 
 For questions or feedback, reach out on [GitHub](https://github.com/hoangsonww).
+
+
+## 📸 Pipeline Run Outputs
+
+Here is the screenshot proving the successful execution of the data pipeline:
+
+![Pipeline Output](assets/screenshots/pipeline_output.png)
