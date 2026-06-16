@@ -239,11 +239,11 @@ services:
           cpus: '0.5'
           memory: 512M
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      test: ["CMD", "mc", "ready", "local"]
       interval: 15s
       timeout: 10s
       retries: 5
-      start_period: 10s
+      start_period: 60s
     labels:
       com.pipeline.component: "minio"
       com.pipeline.tier: "data"
@@ -352,6 +352,7 @@ services:
       - airflow_logs:/opt/airflow/logs
       - ./airflow/plugins:/opt/airflow/plugins:ro
       - ./great_expectations:/opt/airflow/great_expectations:ro
+      - /var/run/docker.sock:/var/run/docker.sock  
     deploy:
       resources:
         limits:
@@ -394,6 +395,7 @@ services:
       - airflow_logs:/opt/airflow/logs
       - ./airflow/plugins:/opt/airflow/plugins:ro
       - ./great_expectations:/opt/airflow/great_expectations:ro
+      - /var/run/docker.sock:/var/run/docker.sock
     deploy:
       resources:
         limits:

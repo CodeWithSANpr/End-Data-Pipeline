@@ -140,7 +140,7 @@ with DAG(
 
     spark_transform_task = BashOperator(
         task_id="spark_transform",
-        bash_command="spark-submit --master local[2] /opt/spark_jobs/spark_batch_job.py",
+        bash_command="docker exec spark-master /opt/spark/bin/spark-submit --master local[2] /opt/spark_jobs/spark_batch_job.py && docker cp spark-master:/tmp/transformed_orders.csv /tmp/transformed_orders.csv",
         execution_timeout=timedelta(minutes=30),
     )
 
